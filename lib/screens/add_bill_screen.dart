@@ -409,7 +409,7 @@ class _AddBillScreenState extends State<AddBillScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text('Discount (${_discountController.text}%):'),
+                            Text('Discount (${_discountController.text}):'),
                             Text('-${FormatUtils.formatCurrency(_discount)}'),
                           ],
                         ),

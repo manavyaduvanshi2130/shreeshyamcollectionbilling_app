@@ -8,7 +8,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Home'),
+        title: const Text('MY BILL BOOK'),
         backgroundColor: Theme.of(context).primaryColor,
       ),
       body: Column(
@@ -17,7 +17,9 @@ class HomeScreen extends StatelessWidget {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(20),
-            color: Theme.of(context).primaryColor.withAlpha((0.1 * 255).round()),
+            color: Theme.of(
+              context,
+            ).primaryColor.withAlpha((0.1 * 255).round()),
             child: Column(
               children: [
                 Text(
@@ -30,16 +32,10 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Bagawas',
-                  style: Theme.of(context).textTheme.titleMedium,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 8),
-                Text(
                   ownerName,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 4),
@@ -103,6 +99,13 @@ class HomeScreen extends StatelessWidget {
                     Colors.teal,
                     () => Navigator.pushNamed(context, '/sms-preview'),
                   ),
+                  _buildMenuCard(
+                    context,
+                    'Settings',
+                    Icons.settings,
+                    Colors.grey,
+                    () => Navigator.pushNamed(context, '/settings'),
+                  ),
                 ],
               ),
             ),
@@ -112,7 +115,9 @@ class HomeScreen extends StatelessWidget {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
-            color: Theme.of(context).primaryColor.withAlpha((0.1 * 255).round()),
+            color: Theme.of(
+              context,
+            ).primaryColor.withAlpha((0.1 * 255).round()),
             child: Text(
               'Made with 💗 by Manav Yaduvanshi',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -127,12 +132,16 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildMenuCard(BuildContext context, String title, IconData icon, Color color, VoidCallback onTap) {
+  Widget _buildMenuCard(
+    BuildContext context,
+    String title,
+    IconData icon,
+    Color color,
+    VoidCallback onTap,
+  ) {
     return Card(
       elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
@@ -141,17 +150,13 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                icon,
-                size: 48,
-                color: color,
-              ),
+              Icon(icon, size: 48, color: color),
               const SizedBox(height: 12),
               Text(
                 title,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                 textAlign: TextAlign.center,
               ),
             ],

@@ -1,4 +1,4 @@
-package com.example.shreeshyamcollection
+package com.shreeshyam.billcollection
 
 import io.flutter.embedding.android.FlutterActivity
 
